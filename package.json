@@ -1,0 +1,20 @@
+{
+  "name": "jp.kumi.nexussfx",
+  "version": "1.1.0",
+  "displayName": "NexusSFX V1.1",
+  "description": "A modular screen-space effect shader for Unity Built-in Render Pipeline and VRChat PC.",
+  "unity": "2022.3",
+  "author": {
+    "name": "kumiiiiiV (頭蓋骨クミ#7230)",
+    "url": "https://github.com/skullkumi"
+  },
+  "license": "MIT",
+  "documentationUrl": "https://github.com/skullkumi/NexusSFX#readme",
+  "changelogUrl": "https://github.com/skullkumi/NexusSFX/releases/tag/V1.1",
+  "licensesUrl": "https://github.com/skullkumi/NexusSFX/blob/main/LICENSE",
+  "url": "https://github.com/skullkumi/NexusSFX/releases/download/V1.1/NexusSFX_V1.1.zip",
+  "repo": "https://skullkumi.github.io/vpm-repos/vpm.json",
+  "vpmDependencies": {
+    "jp.lilxyzw.shadercore": "^0.1.9"
+  }
+}

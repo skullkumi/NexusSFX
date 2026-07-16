@@ -1,0 +1,82 @@
+Shader "!Kumi/ScreenSpace/NexusSFX/Per Object"
+// Standalone NexusSFX host with internal effect modules. Module cache revision 6.
+{
+    Properties
+    {
+        [SCFoldout(Main Settings)]
+        [NexusSFXMode] _NexusSFXMode ("Grab Mode", Float) = 2
+        [SCToggle] _NexusSFXVertexMove ("Vertex Move (Camera Follow)", Float) = 1
+        [SCToggle] _NexusSFXParticle ("Particle Mode", Float) = 0
+        [SCEnum(Falloff Sphere,0,Falloff Box,1,Infinite Range,2)] _NexusSFXDistanceMode ("Distance Fade Mode", Float) = 0
+        _NexusSFXMinRange ("Start Fade", Float) = 0
+        _NexusSFXMaxRange ("End Distance", Float) = 10
+        [SCEnum(Disable,0,Enable,1)] _NexusSFXMirrorMode ("Mirror", Float) = 0
+        [SCRange(0,1)] _NexusSFXOpacity ("Opacity", Float) = 1
+        [SCFoldoutEnd]
+
+        [SCFoldout(Grab Texture Settings)]
+        [SCEnum(Clamp,0,Original,1,Color,2,Repeat,3)] _NexusSFXScreenMode ("Screen Mode", Float) = 2
+        [SCHDR] _NexusSFXGrabTint ("Grab Tint", Color) = (1,1,1,1)
+        [SCHDR] _NexusSFXOutsideColor ("Outside Color", Color) = (0,0,0,1)
+        [SCFoldoutEnd]
+
+        [SCFoldout(Centering Renderer)]
+        [SCEnum(Off,0,Centering,1,Only Centering,2)] _NexusSFXCenteringMode ("Mode", Float) = 0
+        [SCRange(0,1)] _NexusSFXCenteringLimit ("Angle Limit", Float) = 0.3
+        [SCFoldoutEnd]
+
+        [SCFoldout(Stencil)]
+        [SCRangeInt(0,255)] _NexusSFXStencilRef ("Reference", Int) = 0
+        [SCRangeInt(0,255)] _NexusSFXStencilReadMask ("Read Mask", Int) = 255
+        [SCRangeInt(0,255)] _NexusSFXStencilWriteMask ("Write Mask", Int) = 255
+        [SCEnum(UnityEngine.Rendering.CompareFunction)] _NexusSFXStencilComp ("Comparison", Int) = 0
+        [SCEnum(UnityEngine.Rendering.StencilOp)] _NexusSFXStencilPass ("Pass", Int) = 0
+        [SCEnum(UnityEngine.Rendering.StencilOp)] _NexusSFXStencilFail ("Fail", Int) = 0
+        [SCEnum(UnityEngine.Rendering.StencilOp)] _NexusSFXStencilZFail ("Z Fail", Int) = 0
+        [SCFoldoutEnd]
+
+        [SCFoldout(AudioLink)]
+        [SCEnum(Disabled,0,Enabled Global,1,Enabled Local,2)] _NexusSFXAudioLinkMode ("AudioLink", Float) = 0
+        [SCEnum(Bass,0,Low Mid,1,High Mid,2,Treble,3)] _NexusSFXAudioLinkBand ("Global Band", Float) = 0
+        [SCRange(0,2)] _NexusSFXAudioLinkGain ("Gain", Float) = 1
+        [SCFoldoutEnd]
+
+        [SCFoldout(Render Queue)]
+        [NexusSFXRenderQueue] _NexusSFXUseCustomQueue ("Use Custom Queue", Float) = 0
+        [HideInInspector] _NexusSFXRenderQueue ("Render Queue", Float) = 4002
+        [SCFoldoutEnd]
+        __SC_SHADERLAB_properties__
+        [HideInInspector] _NexusSFXDummy ("", Float) = 0
+    }
+    SubShader
+    {
+        Tags { "Queue"="Overlay+2" "RenderType"="Transparent" "IgnoreProjector"="True" "ForceNoShadowCasting"="True" }
+        Cull Off ZTest Always ZWrite Off Blend SrcAlpha OneMinusSrcAlpha
+        Stencil
+        {
+            Ref [_NexusSFXStencilRef]
+            ReadMask [_NexusSFXStencilReadMask]
+            WriteMask [_NexusSFXStencilWriteMask]
+            Comp [_NexusSFXStencilComp]
+            Pass [_NexusSFXStencilPass]
+            Fail [_NexusSFXStencilFail]
+            ZFail [_NexusSFXStencilZFail]
+        }
+        GrabPass { }
+        Pass
+        {
+            HLSLPROGRAM
+            Texture2D _GrabTexture;
+            float4 _GrabTexture_TexelSize;
+            #define _NexusSFXTexture _GrabTexture
+            #define _NexusSFXTexelSize _GrabTexture_TexelSize
+            float _NexusSFXMode, _NexusSFXVertexMove, _NexusSFXParticle, _NexusSFXDistanceMode, _NexusSFXMinRange, _NexusSFXMaxRange, _NexusSFXMirrorMode, _NexusSFXOpacity;
+            float _NexusSFXScreenMode, _NexusSFXCenteringMode, _NexusSFXCenteringLimit;
+            float _NexusSFXAudioLinkMode, _NexusSFXAudioLinkBand, _NexusSFXAudioLinkGain;
+            float4 _NexusSFXGrabTint, _NexusSFXOutsideColor;
+            #include "Common/NexusSFXPass.hlsl"
+            ENDHLSL
+        }
+    }
+    CustomEditor "NexusSFXShaderGUI"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "NexusSFX Color",
+  "uniqueID": "jp.kumi.nexussfx.color",
+  "shaderNames": [
+    "!Kumi/ScreenSpace/NexusSFX/Off",
+    "!Kumi/ScreenSpace/NexusSFX/Shared",
+    "!Kumi/ScreenSpace/NexusSFX/Per Object"
+  ],
+  "phases": []
+}

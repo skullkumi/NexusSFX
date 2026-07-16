@@ -1,0 +1,10 @@
+{
+  "name": "NexusSFX Transform",
+  "uniqueID": "jp.kumi.nexussfx.transform",
+  "shaderNames": [
+    "!Kumi/ScreenSpace/NexusSFX/Off",
+    "!Kumi/ScreenSpace/NexusSFX/Shared",
+    "!Kumi/ScreenSpace/NexusSFX/Per Object"
+  ],
+  "phases": []
+}
