@@ -74,7 +74,11 @@ public sealed class NexusSFXShaderGUI : SCMaterialEditor
             bool conditionVisible = false;
             foreach (var element in propertyElements)
             {
-                bool visible = ShouldShow(element.Property.name, materials, out bool matched);
+                bool visible = ShouldShow(
+                    element.Property.name,
+                    element.Property.displayName,
+                    materials,
+                    out bool matched);
                 hasRule |= matched;
                 conditionVisible |= matched && visible;
             }
@@ -147,9 +151,18 @@ public sealed class NexusSFXShaderGUI : SCMaterialEditor
         return depth;
     }
 
-    private static bool ShouldShow(string propertyName, Material[] materials, out bool matched)
+    private static bool ShouldShow(
+        string propertyName,
+        string displayName,
+        Material[] materials,
+        out bool matched)
     {
         matched = true;
+
+        // Modules use this common display name for their ordering control. Keeping the
+        // rule independent of property prefixes also covers modules added in the future.
+        if (string.Equals(displayName, "Effect Order", StringComparison.Ordinal))
+            return Enabled(materials, "_NexusSFXShowEffectOrder");
 
         // Built-in renderer and capture settings.
         if (EndsWith(propertyName, "_NexusSFXMinRange") || EndsWith(propertyName, "_NexusSFXMaxRange"))

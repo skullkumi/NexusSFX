@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Text;
 using UnityEditor;
@@ -11,9 +12,9 @@ namespace jp.kumi.nexussfx
         // Compiles every pass after a domain reload so shader regressions are visible immediately.
         private static readonly string[] ShaderNames =
         {
-            "!Kumi/ScreenSpace/NexusSFX/Off",
-            "!Kumi/ScreenSpace/NexusSFX/Shared",
-            "!Kumi/ScreenSpace/NexusSFX/Per Object"
+            "NexusSFX/Off",
+            "NexusSFX/Shared",
+            "NexusSFX/Per Object"
         };
 
         [InitializeOnLoadMethod]
@@ -28,7 +29,16 @@ namespace jp.kumi.nexussfx
             Validate(true);
         }
 
-        private static void Validate(bool showDialog)
+        /// <summary>
+        /// Batch-mode entry point for release and CI validation.
+        /// </summary>
+        public static void ValidateBatch()
+        {
+            if (!Validate(false))
+                throw new InvalidOperationException("NexusSFX shader validation failed. See the Unity log for details.");
+        }
+
+        private static bool Validate(bool showDialog)
         {
             var report = new StringBuilder("NexusSFX validation\n");
             bool valid = true;
@@ -53,7 +63,7 @@ namespace jp.kumi.nexussfx
                 }
                 finally
                 {
-                    Object.DestroyImmediate(material);
+                    UnityEngine.Object.DestroyImmediate(material);
                 }
 
                 var errors = ShaderUtil.GetShaderMessages(shader)
@@ -70,6 +80,7 @@ namespace jp.kumi.nexussfx
             if (valid) Debug.Log(report.ToString());
             else Debug.LogError(report.ToString());
             if (showDialog) EditorUtility.DisplayDialog("NexusSFX", report.ToString(), "OK");
+            return valid;
         }
     }
 }

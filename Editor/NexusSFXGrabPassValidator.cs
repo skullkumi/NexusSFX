@@ -13,8 +13,8 @@ namespace jp.kumi.nexussfx
 
         internal static bool Validate(bool showDialog)
         {
-            bool shared = ValidateShader("!Kumi/ScreenSpace/NexusSFX/Shared", out var sharedColor, out var sharedOrderDelta);
-            bool perObject = ValidateShader("!Kumi/ScreenSpace/NexusSFX/Per Object", out var perObjectColor, out var perObjectOrderDelta);
+            bool shared = ValidateShader("NexusSFX/Shared", out var sharedColor, out var sharedOrderDelta);
+            bool perObject = ValidateShader("NexusSFX/Per Object", out var perObjectColor, out var perObjectOrderDelta);
             string report =
                 $"Shared: {(shared ? "OK" : "FAILED")} ({FormatColor(sharedColor)}, Order Δ {sharedOrderDelta:F3})\n" +
                 $"Per Object: {(perObject ? "OK" : "FAILED")} ({FormatColor(perObjectColor)}, Order Δ {perObjectOrderDelta:F3})";
