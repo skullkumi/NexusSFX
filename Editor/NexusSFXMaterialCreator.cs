@@ -8,10 +8,10 @@ namespace jp.kumi.nexussfx
         [MenuItem("Assets/Create/NexusSFX Material", priority = 210)]
         private static void CreateMaterial()
         {
-            var shader = Shader.Find("!Kumi/ScreenSpace/NexusSFX/Shared");
+            var shader = Shader.Find("NexusSFX/Shared");
             if (shader == null)
             {
-                Debug.LogError("!Kumi/ScreenSpace/NexusSFX/Shared was not found. Run Tools/NexusSFX/Validate Installation.");
+                Debug.LogError("NexusSFX/Shared was not found. Run Tools/NexusSFX/Validate Installation.");
                 return;
             }
 

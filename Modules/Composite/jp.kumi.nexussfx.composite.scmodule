@@ -2,9 +2,9 @@
   "name": "NexusSFX Composite",
   "uniqueID": "jp.kumi.nexussfx.composite",
   "shaderNames": [
-    "!Kumi/ScreenSpace/NexusSFX/Off",
-    "!Kumi/ScreenSpace/NexusSFX/Shared",
-    "!Kumi/ScreenSpace/NexusSFX/Per Object"
+    "NexusSFX/Off",
+    "NexusSFX/Shared",
+    "NexusSFX/Per Object"
   ],
   "phases": []
 }

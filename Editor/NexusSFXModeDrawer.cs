@@ -15,9 +15,9 @@ namespace jp.kumi.nexussfx
         private static readonly List<string> ModeNames = new() { "Off", "Shared", "Per Object" };
         private static readonly string[] ShaderNames =
         {
-            "!Kumi/ScreenSpace/NexusSFX/Off",
-            "!Kumi/ScreenSpace/NexusSFX/Shared",
-            "!Kumi/ScreenSpace/NexusSFX/Per Object"
+            "NexusSFX/Off",
+            "NexusSFX/Shared",
+            "NexusSFX/Per Object"
         };
 
         [InitializeOnLoadMethod]
@@ -79,7 +79,6 @@ namespace jp.kumi.nexussfx
                 EditorApplication.delayCall += () =>
                 {
                     if (editor == null) return;
-                    editor.NotifyShaderChanged();
                     editor.UpdateInspectorGUI();
                     editor.Repaint();
                     ActiveEditorTracker.sharedTracker.ForceRebuild();

@@ -1,10 +1,11 @@
-Shader "!Kumi/ScreenSpace/NexusSFX/Off"
+Shader "NexusSFX/Off"
 // Standalone NexusSFX host with internal effect modules. Module cache revision 6.
 {
     Properties
     {
         [SCFoldout(Main Settings)]
         [NexusSFXMode] _NexusSFXMode ("Grab Mode", Float) = 0
+        [SCToggle] _NexusSFXShowEffectOrder ("Show Effect Order", Float) = 0
         [SCToggle] _NexusSFXVertexMove ("Vertex Move (Camera Follow)", Float) = 1
         [SCToggle] _NexusSFXParticle ("Particle Mode", Float) = 0
         [SCEnum(Falloff Sphere,0,Falloff Box,1,Infinite Range,2)] _NexusSFXDistanceMode ("Distance Fade Mode", Float) = 0

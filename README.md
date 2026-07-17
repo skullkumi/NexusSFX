@@ -1,9 +1,9 @@
-# NexusSFX V1.1
+# NexusSFX V1.2
 
 NexusSFX is a modular screen-space effect shader for Unity's Built-in Render Pipeline and VRChat PC.
 It uses Shader Core's `.scshader` workflow and ships with four target-scoped effect modules.
 
-- Shader menu: **!Kumi > ScreenSpace > NexusSFX**
+- Shader menu: **NexusSFX > Off / Shared / Per Object**
 - Unity: **2022.3**
 - Render pipeline: **Built-in Render Pipeline**
 - Platform: **VRChat PC** (Quest/Android is not supported)
@@ -26,7 +26,7 @@ NonToon is not required.
 1. 次のVPMリポジトリをVCCへ追加します。  
    `https://skullkumi.github.io/vpm-repos/vpm.json`
 2. VCCで対象プロジェクトの **Manage Project** を開きます。
-3. **NexusSFX V1.1** を追加します。
+3. **NexusSFX V1.2** を追加します。
 4. 依存関係として表示される **Shader Core 0.1.9以降** も追加します。
 
 VCCワンクリック追加リンク:  
@@ -35,13 +35,13 @@ VCCワンクリック追加リンク:
 ### UnityPackageで導入
 
 1. VCC/VPMからShader Core 0.1.9以降を先に導入します。
-2. `NexusSFX_V1.1.unitypackage` をUnityへインポートします。
+2. `NexusSFX_V1.2.unitypackage` をUnityへインポートします。
 3. すでにVPM版またはZIP版が入っている場合はインポートしないでください。
 
 ### ZIPで導入
 
 1. VCC/VPMからShader Core 0.1.9以降を先に導入します。
-2. `NexusSFX_V1.1.zip` を展開します。
+2. `NexusSFX_V1.2.zip` を展開します。
 3. 展開したパッケージをプロジェクトの `Packages` フォルダーへ配置するか、Unity Package Managerからローカルパッケージとして追加します。
 4. すでにVPM版またはUnityPackage版が入っている場合は追加しないでください。
 
@@ -51,7 +51,13 @@ VCCワンクリック追加リンク:
 2. 作成したマテリアルを画面効果に使うメッシュまたはParticle System Rendererへ設定します。
 3. マテリアル上部の **Select Modules** から機能カテゴリを選び、**Apply** を押します。
 4. 各Effectの **Enable** を有効にして調整します。
-5. **Effect Order** は同じ処理ステージ内で、小さい値から先に実行されます。
+5. 並び順を調整する場合は **Show Effect Order** を有効にします。**Effect Order** は同じ処理ステージ内で、小さい値から先に実行されます。
+
+### V1.1からの更新
+
+- 既存マテリアルはUnityのGUID参照を維持するため、そのまま利用できます。
+- `Shader.Find` などで旧シェーダー名を直接参照しているスクリプトは、`NexusSFX/Off`、`NexusSFX/Shared`、`NexusSFX/Per Object` のいずれかへ更新してください。
+- VPM、UnityPackage、ZIPのいずれの場合も、旧版と重複させず上書き更新してください。
 
 ### Grab Mode
 
@@ -86,7 +92,7 @@ Unityメニューの **Tools > NexusSFX > Validate Installation** でシェー�
 1. Add this repository to VCC:  
    `https://skullkumi.github.io/vpm-repos/vpm.json`
 2. Open **Manage Project** for your project.
-3. Add **NexusSFX V1.1**.
+3. Add **NexusSFX V1.2**.
 4. Add **Shader Core 0.1.9 or newer** when shown as a dependency.
 
 One-click VCC link:  
@@ -95,19 +101,23 @@ One-click VCC link:
 ### UnityPackage installation
 
 1. Install Shader Core 0.1.9 or newer through VCC/VPM first.
-2. Import `NexusSFX_V1.1.unitypackage`.
+2. Import `NexusSFX_V1.2.unitypackage`.
 3. Do not import it if the VPM or ZIP version is already installed.
 
 ### ZIP installation
 
 1. Install Shader Core 0.1.9 or newer through VCC/VPM first.
-2. Extract `NexusSFX_V1.1.zip`.
+2. Extract `NexusSFX_V1.2.zip`.
 3. Place the package in the project's `Packages` directory or add it as a local package in Unity Package Manager.
 4. Do not add it if the VPM or UnityPackage version is already installed.
 
 ### Usage
 
-Create a material with **Assets > Create > NexusSFX Material**, assign it to a renderer, choose modules with **Select Modules**, and enable the effects you need. Lower **Effect Order** values run first within each compatible processing stage.
+Create a material with **Assets > Create > NexusSFX Material**, assign it to a renderer, choose modules with **Select Modules**, and enable the effects you need. Enable **Show Effect Order** when you need ordering controls; lower **Effect Order** values run first within each compatible processing stage.
+
+### Updating from V1.1
+
+Existing materials keep working because Unity retains their GUID references. Scripts that call `Shader.Find` with an old shader name must use `NexusSFX/Off`, `NexusSFX/Shared`, or `NexusSFX/Per Object`. Replace the previous installation instead of keeping multiple installation methods or versions in one project.
 
 ### Performance and comfort
 

@@ -2,9 +2,9 @@
   "name": "NexusSFX Optics",
   "uniqueID": "jp.kumi.nexussfx.optics",
   "shaderNames": [
-    "!Kumi/ScreenSpace/NexusSFX/Off",
-    "!Kumi/ScreenSpace/NexusSFX/Shared",
-    "!Kumi/ScreenSpace/NexusSFX/Per Object"
+    "NexusSFX/Off",
+    "NexusSFX/Shared",
+    "NexusSFX/Per Object"
   ],
   "phases": []
 }
